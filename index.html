@@ -3,13 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Comunity</title>
-
-
+    <title>Tech Community</title>
 
 <style>
-
-
 body{
 font-family: Arial, sans-serif;
 background: linear-gradient(135deg,#000000,#000000);
@@ -22,87 +18,71 @@ color:white;
 text-align:center;
 }
 
-
-.container{
-background:white; 
-color:black; 
-padding:35px; 
-border-radius:15px; 
-box-shadow:0 10px 25px rgba(0,0,0,0.3);
-width:200px;
-animation:fadeIn 1s ease;
+table{
+margin-top:20px;
+border-collapse: collapse;
+background:white;
+color:black;
 }
 
-
-input{
-padding:12px; 
-margin-top:10px; 
-width:100%; 
-border-radius:6px; 
-border:1px solid #ccc; 
-font-size:16px;
+th, td{
+border:1px solid black;
+padding:8px;
 }
 
-
-button{
-margin-top:15px;
-padding:12px;
-width:100%;
-border:none; 
-border-radius:6px;
-background:#667eea;
-color:white; 
-font-size:16px;
-cursor:pointer; 
-transition:0.3s; 
+a{
+color:white;
+margin:10px;
+text-decoration:none;
 }
 
-
-button:hover{
-background:#5563d6;
-transform:scale(1.05); 
+a:hover{
+text-decoration:underline;
 }
-
-
-#jam{
-margin-bottom:15px;
-font-weight:bold;
-}
-
-
-#hasil{
-margin-top:30px;
-font-size:38px;
-font-weight:bold;
-min-height:45px;
-}
-
-
-@keyframes fadeIn{
-from{
-opacity:0;
-transform:translateY(-20px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
-
 </style>
 </head>
 
 <body>
 
+<h1>Welcome to Tech Community</h1>
+<p>Selamat datang di tech community bla bla bla bla bla bala bla bla</p>
 
-     
-    
-    <h1>Welcome to Tech Comunity</h1>
-    <p>Selamat datang di tech community bla bla bla bla bla bala bla bla </p>
-  
-   
+<!-- NAVIGASI -->
+<div>
+    <a href="./index.html">Home</a>
+    <a href="./form.html">Form</a>
+    <a href="./gallery.html">Gallery</a>
+</div>
 
+<!-- TABEL -->
+<h2>Data Anggota</h2>
+<table id="tabel">
+    <tr>
+        <th>Nama</th>
+        <th>Email</th>
+        <th>Minat</th>
+    </tr>
+</table>
 
-    <button type="button" onclick="alert('Hello, Tech Community!')">Click here</button>
+<!-- BUTTON LAMA -->
+<button type="button" onclick="alert('Hello, Tech Community!')">Click here</button>
+
+<script>
+// ARRAY DATA
+let anggota = [
+    {nama: "Upi", email: "upi123@email.com", minat: "Web"},
+    {nama: "Jongkrek", email: "jongkrengasik7@email.com", minat: "Design"}
+];
+// TAMPILKAN KE TABEL
+let tabel = document.getElementById("tabel");
+
+anggota.forEach(function(data){
+    let row = tabel.insertRow();
+    row.insertCell(0).innerHTML = data.nama;
+    row.insertCell(1).innerHTML = data.email;
+    row.insertCell(2).innerHTML = data.minat;
+});
+</script>
+
 </body>
 </html>

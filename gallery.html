@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:black;
+color:white;
+text-align:center;
+}
+
+img{
+width:250px;
+margin-top:10px;
+}
+
+video{
+width:300px;
+margin-top:10px;
+}
+
+button{
+padding:10px;
+margin:10px;
+cursor:pointer;
+}
+
+a{
+color:white;
+margin:10px;
+text-decoration:none;
+}
+
+a:hover{
+text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Gallery Multimedia</h1>
+
+<!-- NAVIGASI -->
+<div>
+    <a href="./index.html">Home</a>
+    <a href="./form.html">Form</a>
+    <a href="./gallery.html">Gallery</a>
+</div>
+
+<!-- GAMBAR -->
+<h3>Gambar</h3>
+<img src="./potopidio/gambar.jpg.JPG" alt="gambar">
+
+<!-- VIDEO -->
+<h3>Video</h3>
+<video controls>
+    <source src="./potopidio/video.mp4.mp4" type="video/mp4">
+    Browser tidak mendukung video
+</video>
+
+<!-- AUDIO -->
+<h3>Audio</h3>
+<audio id="audio" controls>
+    <source src="./potopidio/audio.mp3.mp3" type="audio/mpeg">
+    Browser tidak mendukung audio
+</audio>
+
+<br>
+
+<button onclick="playAudio()">Play</button>
+<button onclick="pauseAudio()">Pause</button>
+
+<script>
+function playAudio(){
+    document.getElementById("audio").play();
+}
+
+function pauseAudio(){
+    document.getElementById("audio").pause();
+}
+</script>
+
+</body>
+</html>

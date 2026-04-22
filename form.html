@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Anggota</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:black;
+color:white;
+text-align:center;
+}
+
+input, select{
+padding:10px;
+margin:5px;
+width:200px;
+}
+
+button{
+padding:10px;
+margin-top:10px;
+cursor:pointer;
+}
+
+a{
+color:white;
+margin:10px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Form Anggota</h1>
+
+<!-- NAVIGASI -->
+<div>
+    <a href="./index.html">Home</a>
+    <a href="./form.html">Form</a>
+    <a href="./gallery.html">Gallery</a>
+</div>
+
+<!-- FORM -->
+<form id="formAnggota">
+    <br>
+    <input type="text" id="nama" placeholder="Nama" required><br>
+    <input type="email" id="email" placeholder="Email" required><br>
+
+    <select id="minat">
+        <option>Web</option>
+        <option>Design</option>
+        <option>Mobile</option>
+    </select><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<!-- HASIL -->
+<div id="hasil"></div>
+
+<script>
+let dataAnggota = [];
+
+document.getElementById("formAnggota").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let nama = document.getElementById("nama").value;
+    let email = document.getElementById("email").value;
+    let minat = document.getElementById("minat").value;
+
+    let data = {nama, email, minat};
+    dataAnggota.push(data);
+
+    alert("Data berhasil ditambahkan!");
+
+    document.getElementById("hasil").innerHTML += 
+        `<p>${nama} - ${email} - ${minat}</p>`;
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
